@@ -3,13 +3,13 @@
 
     include("infra/db/connect.php");
 
-    if($_SERVER['REQUEST_METHOD'] == "POST"){
-
+    if($_SERVER['REQUEST_METHOD'] == "POST"){ 
+        // Aqui é onde o login acontece
         $usuario = $_POST["usuario"];
         $senha = $_POST["senha"];
         
         $sql = "SELECT * FROM usuarios WHERE usuario = '$usuario' AND senha = '$senha'";
-
+        // ele ta pegando o usuario e a senha do banco de dados e comparando com o que o usuario digitou, se for igual ele loga, se não for ele mostra a mensagem de erro
         $resultado = $conn->query($sql);
 
         if ($resultado->num_rows > 0){
@@ -44,7 +44,7 @@
                 echo $erro;
             };
 
-            // esse erro serve ara alguma coisa
+            // esse erro aparece em baixo do campo da senha e do usuario caso o usuario ou a senha estejam errados.
         
         ?>
         <br>
