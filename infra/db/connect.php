@@ -5,7 +5,7 @@
     $host = "localhost";            // Nosso servidor
     $user = "root";                 // Usuario do nosso DB
     $pass = "root";                 // Senha do nosso DB
-    $db = "sistema_simples_m1";     // Nome do noso DB
+    $db = "sistema_simples_lucas";     // Nome do noso DB
 
     $conn = new mysqli($host,$user,$pass,$db);      //Conectando com nosso DB. O mysqli é um metodo de conexão com banco de dados
 

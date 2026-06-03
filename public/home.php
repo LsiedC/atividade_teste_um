@@ -6,7 +6,7 @@ if(!isset($_SESSION["usuario"])){
     exit();                     
 }
 
-include("../infra/db/connect.php");
+include("../infra/db/connect.php"); //Incluindo o banco de dados ao código
 
 if($_SERVER["REQUEST_METHOD"] == "POST"){
     // $_SERVER["REQUEST_METHOD"] verifica se o método da requisição é POST, ou seja, se o formulário foi enviado. Se for, o sistema deve executar o código dentro desse bloco.
@@ -21,6 +21,17 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
         echo "<script> alert('Erro ao cadastrar')</script>";
     }
 
+};
+
+if($_SERVER["REQUEST_METHOD"] == "GET"){
+    $idUsuario = $_GET['id'];  
+
+    $sql = "DELETE FROM usuarios WHERE id = '$idUsuario'";
+    if($conn->query($sql) === TRUE){   
+        echo "<script> alert('Usuário excluído com sucesso!')</script>";
+    }else{
+        echo "<script> alert('Erro ao excluir')</script>";
+    }
 };
 ?>
 
@@ -59,8 +70,13 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
     include("components/table.php")
 
     ?>
-
-
-
+    
+    <h4>Excluir usuarios:</h4>
+    <form method="GET">
+        <label>ID do usuário:</label>
+        <input type="text" name="id">
+        <br>
+        <button type="submit">Excluir</button>
+    </form>
 </body>
 </html>

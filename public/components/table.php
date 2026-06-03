@@ -11,7 +11,7 @@
     <?php   // Inicio da estrutura dos códigos em PHP
     $sqlTodosUsuarios = "SELECT * FROM usuarios";
 
-    $resultadoTodosUsuarios = $conn->query($sqlTodosUsuarios);
+    $resultadoTodosUsuarios=$conn->query($sqlTodosUsuarios);
 
     while($linha = $resultadoTodosUsuarios->fetch_assoc()){
 

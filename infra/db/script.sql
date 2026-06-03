@@ -1,6 +1,6 @@
-CREATE DATABASE sistema_simples_m1;  --Criando o banco de dados "sistemas_simples_m1"
+CREATE DATABASE sistema_simples_lucas;  --Criando o banco de dados "sistemas_simples_m1"
 
-USE sistema_simples_m1;             --Usando o banco de dados
+USE sistema_simples_lucas;             --Usando o banco de dados
 
 CREATE TABLE usuarios (                     --Criando uma tabela dentro do banco de dados "sistema_simples_m1"
     id INT AUTO_INCREMENT PRIMARY KEY,      --ID que se auto incrementa como PK
