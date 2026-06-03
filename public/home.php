@@ -2,7 +2,7 @@
 session_start();
 if(!isset($_SESSION["usuario"])){
     //Isset verifica se a variável existe ou não. Se ela não existir, o sistema deve redirecionar o usuário para a página de login. 
-    header("Location: ../index.php");
+    header("Location: ../index.php"); 
     exit();                     
 }
 
@@ -10,10 +10,9 @@ include("../infra/db/connect.php");
 
 if($_SERVER["REQUEST_METHOD"] == "POST"){
     // $_SERVER["REQUEST_METHOD"] verifica se o método da requisição é POST, ou seja, se o formulário foi enviado. Se for, o sistema deve executar o código dentro desse bloco.
-    $novoUsuario = $_POST['usuario'];       
+    $novoUsuario = $_POST['usuario'];       // $_POST['usuario'] pega o valor do campo de texto com o nome "usuario" e armazena na variável $novoUsuario. O mesmo acontece com a senha.
     $novaSenha = $_POST['senha'];
-    $sql = "INSERT INTO usuarios (usuario,senha) 
-    VALUES ('$novoUsuario','$novaSenha')";  
+    $sql = "INSERT INTO usuarios (usuario,senha) VALUES ('$novoUsuario','$novaSenha')";  //Aqui é onde o sistema insere o novo usuario no banco de dados.
 
     if($conn->query($sql) === TRUE){   
     // Ta executando uma consulta no sql, se for verdade o sistema deve exibir uma mensagem de sucesso. Caso contrário, deve exibir uma mensagem de erro.     
@@ -32,7 +31,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
     <title>Home</title>
 </head>
 <body>
-    <h3>Bem-Vindo! <?php echo $_SESSION["usuario"]; ?></h3>
+    <h3>Bem-Vindo! <?php echo $_SESSION["usuario"]; ?></h3> 
     <a href="logout.php"> Sair</a>
 
     <hr>
