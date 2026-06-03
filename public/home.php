@@ -1,27 +1,28 @@
 <?php
 session_start();
 if(!isset($_SESSION["usuario"])){
+    //Isset verifica se a variável existe ou não. Se ela não existir, o sistema deve redirecionar o usuário para a página de login. 
     header("Location: ../index.php");
-    exit();
+    exit();                     
 }
 
 include("../infra/db/connect.php");
 
 if($_SERVER["REQUEST_METHOD"] == "POST"){
-    $novoUsuario = $_POST['usuario'];
+    // $_SERVER["REQUEST_METHOD"] verifica se o método da requisição é POST, ou seja, se o formulário foi enviado. Se for, o sistema deve executar o código dentro desse bloco.
+    $novoUsuario = $_POST['usuario'];       
     $novaSenha = $_POST['senha'];
-
     $sql = "INSERT INTO usuarios (usuario,senha) 
     VALUES ('$novoUsuario','$novaSenha')";  
 
-    if($conn->query($sql) === TRUE){
+    if($conn->query($sql) === TRUE){   
+    // Ta executando uma consulta no sql, se for verdade o sistema deve exibir uma mensagem de sucesso. Caso contrário, deve exibir uma mensagem de erro.     
         echo "<script> alert('Usuário cadastrado com sucesso!')</script>";
     }else{
         echo "<script> alert('Erro ao cadastrar')</script>";
     }
 
 };
-
 ?>
 
 <html lang="en">
@@ -35,7 +36,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
     <a href="logout.php"> Sair</a>
 
     <hr>
-    <h4>Cadastro de Novo Usuário.</h4>
+    <h4>Cadastro de Novo Usuário.</h4> 
     <form method="POST">
         <label>Usuário:</label>
         <input type="text" name="usuario">
@@ -44,8 +45,8 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
         <input type="password" name="senha">
         <br>
         <?php
-        
-            if(isset($erro)){
+
+            if(isset($erro)){ //isset verifica se a variável $erro existe ou não. Se ela existir, o sistema deve exibir o conteúdo da variável, que é a mensagem de erro.
                 echo $erro;
             };
         
