@@ -17,5 +17,7 @@
 ### Explicação geral sobre o funcionamento do código
 #### Esse código exemplo funciona como um login, caso tenha seu usuario dentro do nosso banco de dados, Também como um sistema de cadastro para que novos usuarios possam ser cadastrados.
 
+#### Atualização (Agora temos a opção de excluir as pessoas já cadastradas)
+
 ### Principais aprendizados obtidos durante a análise
-#### Aprendemos a compreender como o banco de dados é inserido dentro do código. Com a ajuda do professor aprendemos a interpretar o código também. Além disso com os comentarios reforçamos esse aprendizado, fazendo com que pesquisássemos sobre o que estavamos comentando para relembrar
+#### Aprendemos a compreender como o banco de dados é inserido dentro do código. Com a ajuda do professor aprendemos a interpretar o código também. Além disso com os comentarios reforçamos esse aprendizado, fazendo com que pesquisássemos sobre o que estavamos comentando para relembrar. Posso dizer que a exclusão dos usuarios nos ensinou a utilizar o metodo GET ao invés do POST
